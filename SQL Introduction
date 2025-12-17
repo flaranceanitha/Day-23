@@ -1,0 +1,49 @@
+1. Which SQL command is used to display all the DB in mysql?
+
+The MySQL, SHOW DATABASES is used to list the databases that are within the MySQL environment. 
+It prints all the databases including the default system databases. It depends on the user whether they want to print all the databases or some specific databases.
+Syntax:
+show databases;
+
+Purpose: Lists all databases (schemas) available on the MySQL server that your user has privileges to see.
+Useful on servers with many databases to narrow results to a specific prefix or pattern.
+Example:
+SHOW DATABASES LIKE 'employees';
+
+
+2. How do you get the details of datatypes in a table?
+An SQL data type refers to the type of data which can be stored in a column of a database table.
+In a column, the user can store numeric, string, binary, etc by defining data types. 
+For example integer data, character data, monetary data, date and time data, binary strings, and so on.
+
+In MySQL, every table is defined with columns that have specific data types such as INT, VARCHAR, DATE, JSON, etc.
+Knowing the data types of each column is important for understanding how data is stored, retrieved, and manipulated.
+Using DESCRIBE Command:
+Syntax:
+describe table_name;
+
+Purpose: Displays column names, data types, whether NULL is allowed, keys, and default values.
+
+Example:
+describe employee;
+
+Using SHOW COLUMNS:
+Syntax:
+SHOW COLUMNS FROM table_name;
+
+Purpose: Similar to DESCRIBE, shows column details including data types.
+
+Example:
+SHOW COLUMNS FROM employees;
+
+Using INFORMATION_SCHEMA:
+Syntax:
+SELECT COLUMN_NAME, DATA_TYPE, IS_NULLABLE, COLUMN_DEFAULT
+FROM INFORMATION_SCHEMA.COLUMNS
+WHERE TABLE_NAME = 'table_name';
+
+Purpose: Provides detailed metadata about columns, including data type, nullability, and default values.
+Example:
+SELECT COLUMN_NAME, DATA_TYPE
+FROM INFORMATION_SCHEMA.COLUMNS
+WHERE TABLE_NAME = 'employees';
